@@ -1,0 +1,19 @@
+.suggestion-link { text-decoration: none; display: inline-flex; align-items: center; }
+.suggest-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .7fr); gap: 18px; max-width: 1280px; margin: 0 auto; padding: 24px; }
+.suggest-card { border: 1px solid var(--border); border-radius: 16px; background: var(--panel-strong); padding: 20px; }
+.suggest-card label { color: var(--muted); font-size: .84rem; font-weight: 700; }
+.suggest-card label input, .suggest-card label select { margin-top: 6px; }
+.form-grid { display: grid; gap: 14px; }
+.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.suggest-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.guide-card { align-self: start; position: sticky; top: 24px; }
+.guide-card h2 { margin-top: 0; }
+.guide-card li { margin-bottom: 12px; line-height: 1.45; }
+.guide-card p { color: var(--muted); line-height: 1.55; }
+code { color: var(--yellow); }
+
+@media (max-width: 880px) {
+  .suggest-layout { grid-template-columns: 1fr; padding: 14px; }
+  .two-columns { grid-template-columns: 1fr; }
+  .guide-card { position: static; }
+}

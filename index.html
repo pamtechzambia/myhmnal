@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111820" />
+  <meta name="description" content="Offline Tonga–English and Bemba–English church hymnal and presentation system." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/presentation-enhancements.css" />
+  <title>MyHymnal</title>
+</head>
+<body data-mobile-view="library">
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="eyebrow">OFFLINE CHURCH PRESENTATION SYSTEM</p>
+        <h1>MyHymnal</h1>
+        <p id="librarySummary" class="top-summary">Loading complete hymn library…</p>
+      </div>
+      <div class="top-actions" aria-label="Application actions">
+        <a class="ghost link-button" href="/suggest.html">Suggest correction</a>
+        <a class="ghost link-button" href="/owner.html">Owner portal</a>
+        <button id="installBtn" class="ghost" type="button" hidden>Install app</button>
+        <button id="castBtn" class="ghost" type="button">Cast / second screen</button>
+        <button id="presentBtn" class="primary" type="button">Open audience screen</button>
+      </div>
+    </header>
+
+    <nav id="mobileViewNav" class="mobile-view-nav" aria-label="Mobile workspace">
+      <button type="button" class="mobile-view-button active" data-mobile-view="library" aria-pressed="true">
+        <span aria-hidden="true">☰</span> Hymns
+      </button>
+      <button type="button" class="mobile-view-button" data-mobile-view="presenter" aria-pressed="false">
+        <span aria-hidden="true">▶</span> Presenter
+      </button>
+    </nav>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="Hymn library">
+        <div class="side-section library-filters">
+          <label class="field-label" for="languageSelect">Language pack</label>
+          <select id="languageSelect"></select>
+          <div id="packCounts" class="pack-counts"></div>
+        </div>
+
+        <div class="side-section library-filters">
+          <label class="field-label" for="searchInput">Find hymn</label>
+          <input id="searchInput" type="search" placeholder="Number, Tonga, Bemba or English title" autocomplete="off" />
+          <div class="number-jump">
+            <input id="numberInput" type="number" min="1" placeholder="Hymn no." aria-label="Hymn number" />
+            <button id="numberGoBtn" class="ghost compact" type="button">Go</button>
+          </div>
+        </div>
+
+        <div class="section-tabs" role="tablist" aria-label="Hymn sections">
+          <button class="tab active" data-section="main" type="button">Main hymns</button>
+          <button class="tab" data-section="chorus" type="button">Choruses</button>
+        </div>
+
+        <div class="library-list-heading">
+          <span>Hymn titles</span>
+          <small>Select a title to present it</small>
+        </div>
+        <div id="hymnList" class="hymn-list" aria-live="polite"></div>
+      </aside>
+
+      <section class="stage-column" aria-label="Presenter workspace">
+        <div class="stage-toolbar">
+          <div class="stage-identity">
+            <span id="packBadge" class="badge"></span>
+            <strong id="hymnMeta">Select a hymn</strong>
+            <span id="slideMeta" class="muted"></span>
+          </div>
+          <div class="toolbar-actions" aria-label="Presentation controls">
+            <button id="englishBtn" class="ghost" type="button" title="Toggle English lyrics (E)">English: on</button>
+            <div class="font-adjuster" aria-label="Screen font size">
+              <button id="fontDownBtn" class="ghost compact font-button" type="button" title="Decrease text size" aria-label="Decrease screen font size">−</button>
+              <output id="fontScaleValue" aria-live="polite">100%</output>
+              <button id="fontUpBtn" class="ghost compact font-button" type="button" title="Increase text size" aria-label="Increase screen font size">+</button>
+            </div>
+            <button id="fitTextBtn" class="ghost" type="button" title="Automatically fit all lyrics on the screen">Fit text</button>
+            <button id="fullscreenBtn" class="ghost" type="button" title="Fullscreen preview (F)">Fullscreen</button>
+            <button id="blackBtn" class="ghost" type="button" title="Black screen (B)">Black</button>
+            <button id="whiteBtn" class="ghost" type="button" title="White screen (W)">White</button>
+            <button id="adminBtn" class="ghost" type="button">Local admin</button>
+          </div>
+        </div>
+        <div id="castStatus" class="cast-status" aria-live="polite">Phone and laptop controls are synchronized with the audience screen.</div>
+
+        <section id="songTitleCard" class="song-title-card" aria-live="polite" hidden></section>
+
+        <div class="presentation-grid">
+          <article id="stage" class="stage" aria-live="polite">
+            <div class="stage-empty">
+              <p>Select a hymn to begin.</p>
+              <small>Use search, a hymn number, or the hymn-title list.</small>
+            </div>
+          </article>
+
+          <aside class="presenter-panel">
+            <section class="preview-card current-card">
+              <p class="eyebrow">CURRENT</p>
+              <div id="currentPreview" class="mini-preview">No slide selected</div>
+            </section>
+            <section class="preview-card">
+              <p class="eyebrow">NEXT</p>
+              <div id="nextPreview" class="mini-preview">No next slide</div>
+            </section>
+            <section class="queue-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">SERVICE PLAN</p>
+                  <h2>Presentation queue</h2>
+                </div>
+                <button id="addQueueBtn" class="ghost compact" type="button">Add current</button>
+              </div>
+              <div id="queueList" class="queue-list"></div>
+              <div class="queue-actions">
+                <button id="nextQueueBtn" class="ghost" type="button">Next hymn</button>
+                <button id="clearQueueBtn" class="ghost" type="button">Clear</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <div class="slide-controls mobile-sticky-controls">
+          <button id="prevBtn" class="ghost control-button" type="button">← Previous</button>
+          <div id="slideButtons" class="slide-buttons" aria-label="Verse and refrain controls"></div>
+          <button id="nextBtn" class="primary control-button" type="button">Next →</button>
+        </div>
+
+        <div class="shortcut-strip">
+          <span><kbd>←</kbd>/<kbd>→</kbd> slides</span>
+          <span><kbd>Space</kbd> next</span>
+          <span><kbd>B</kbd> black</span>
+          <span><kbd>W</kbd> white</span>
+          <span><kbd>E</kbd> English</span>
+          <span><kbd>F</kbd> fullscreen</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="castHelpDialog" class="admin-dialog cast-dialog">
+    <form method="dialog" class="dialog-header">
+      <div><p class="eyebrow">PHONE TO TV / PROJECTOR</p><h2>Choose a second-screen method</h2></div>
+      <button class="ghost">Close</button>
+    </form>
+    <div class="cast-help-content">
+      <p>The app attempted direct browser presentation. When the device chooser does not appear, keep the audience window open and use the phone’s <strong>Cast screen</strong>, <strong>Smart View</strong>, <strong>Screen Share</strong> or a wireless-display option. The phone remains the controller.</p>
+      <p>For a wired projector, connect the phone through a supported USB-C-to-HDMI adapter, open the audience screen, and enter fullscreen.</p>
+      <p class="muted">Availability depends on the phone, browser, television and projector. Both devices should normally use the same Wi-Fi network.</p>
+    </div>
+  </dialog>
+
+  <dialog id="adminDialog" class="admin-dialog wide-dialog">
+    <form method="dialog" class="dialog-header">
+      <div><p class="eyebrow">LOCAL DEVICE ADMINISTRATION</p><h2>Edit complete hymn</h2></div>
+      <button class="ghost">Close</button>
+    </form>
+    <div class="admin-shell">
+      <section class="admin-form-section">
+        <div class="admin-grid metadata-grid">
+          <label>Language pack<select id="adminLanguage"></select></label>
+          <label>Section<select id="adminSection"><option value="main">Main hymn</option><option value="chorus">Chorus</option></select></label>
+          <label>Number<input id="adminNumber" type="number" min="1" /></label>
+          <label>Tune / key<input id="adminTune" placeholder="Doh is G" /></label>
+          <label class="span-2">Primary title<input id="adminPrimaryTitle" /></label>
+          <label class="span-2">English title<input id="adminEnglishTitle" /></label>
+          <label class="span-4">References<input id="adminReferences" placeholder="CS 930; CH 546; AH 411" /></label>
+        </div>
+        <div class="section-heading slides-heading">
+          <div><p class="eyebrow">PRESENTATION SLIDES</p><h3>Verses and refrains</h3></div>
+          <div class="dialog-actions">
+            <button id="addVerseBtn" class="ghost" type="button">Add verse</button>
+            <button id="addRefrainBtn" class="ghost" type="button">Add refrain</button>
+          </div>
+        </div>
+        <div id="adminSlides" class="admin-slides"></div>
+        <div class="dialog-actions sticky-actions">
+          <button id="saveHymnBtn" class="primary" type="button">Save locally</button>
+          <button id="duplicateHymnBtn" class="ghost" type="button">Duplicate</button>
+          <button id="archiveHymnBtn" class="ghost" type="button">Archive</button>
+          <button id="deleteHymnBtn" class="danger-button" type="button">Delete</button>
+          <button id="newHymnBtn" class="ghost" type="button">New hymn</button>
+        </div>
+      </section>
+      <aside class="admin-side">
+        <section class="update-panel">
+          <span class="badge">OFFICIAL UPDATES</span><h3>Protect local changes</h3>
+          <p>Official additions and unchanged hymns can update automatically. Locally edited hymns are preserved for review.</p>
+          <button id="checkUpdatesBtn" class="ghost full-button" type="button">Check for update</button>
+          <button id="mergeSafeBtn" class="primary full-button" type="button" hidden>Apply safe changes</button>
+          <div id="updateStatus" class="status-box">No update check performed.</div>
+        </section>
+        <section class="update-panel">
+          <span class="badge">BACKUP</span><h3>Library portability</h3>
+          <button id="exportBtn" class="ghost full-button" type="button">Export complete backup</button>
+          <label class="ghost file-button full-button">Import backup<input id="importInput" type="file" accept="application/json" hidden /></label>
+          <button id="restoreOfficialBtn" class="ghost full-button" type="button">Restore selected hymn from official</button>
+        </section>
+      </aside>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

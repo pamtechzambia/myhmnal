@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>MyHymnal Audience</title>
+  <style>
+    :root { --font-scale: 1; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(67, 83, 99, .95), transparent 52%),
+        linear-gradient(145deg, #202c37, #090d12 72%);
+    }
+    .content {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .title-band {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 34px);
+      min-width: 0;
+      padding: clamp(14px, 2.1vh, 28px) clamp(18px, 4vw, 70px);
+      border-bottom: 1px solid rgba(41, 210, 228, .42);
+      background:
+        linear-gradient(90deg, rgba(41, 210, 228, .12), transparent 34%),
+        rgba(5, 10, 15, .76);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .24);
+    }
+    .title-copy { min-width: 0; }
+    .title-kicker {
+      display: block;
+      margin-bottom: .35em;
+      color: #29d2e4;
+      font-size: calc(clamp(.58rem, .9vw, 1rem) * var(--font-scale));
+      font-weight: 900;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .number {
+      display: grid;
+      place-items: center;
+      width: clamp(54px, 6vw, 110px);
+      aspect-ratio: 1;
+      border-radius: 24%;
+      background: #05090d;
+      color: #ffd74f;
+      font-size: calc(clamp(1.2rem, 2.7vw, 3.2rem) * var(--font-scale));
+      font-weight: 950;
+      box-shadow: inset 0 0 0 1px rgba(255, 215, 79, .15);
+    }
+    h1 {
+      margin: 0;
+      color: #fff;
+      text-transform: uppercase;
+      font-size: calc(clamp(1.15rem, 2.65vw, 3.6rem) * var(--font-scale));
+      line-height: 1.02;
+      letter-spacing: .012em;
+      overflow-wrap: anywhere;
+    }
+    .subtitle {
+      margin: .32em 0 0;
+      color: #ffd74f;
+      font-size: calc(clamp(.78rem, 1.4vw, 1.9rem) * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    .label {
+      justify-self: end;
+      padding: .55em .8em;
+      border: 1px solid rgba(41, 210, 228, .38);
+      border-radius: 999px;
+      color: #29d2e4;
+      font-size: calc(clamp(.66rem, 1.15vw, 1.35rem) * var(--font-scale));
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .lyrics-panel {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3.2vh, 46px) clamp(20px, 5vw, 90px);
+      overflow: hidden;
+      text-align: center;
+    }
+    .primary,
+    .english {
+      max-width: 100%;
+      margin: 0;
+      white-space: pre-line;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    .primary {
+      color: #fff;
+      font-size: calc(clamp(1.25rem, 4.25vw, 5.4rem) * var(--font-scale));
+    }
+    .english {
+      position: relative;
+      margin-top: .68em;
+      padding-top: .58em;
+      color: #ffd74f;
+      font-size: calc(clamp(1.02rem, 3.45vw, 4.4rem) * var(--font-scale));
+    }
+    .english::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: rgba(255, 215, 79, .32);
+    }
+    .density-medium .primary { font-size: calc(clamp(1.05rem, 3.55vw, 4.5rem) * var(--font-scale)); }
+    .density-medium .english { font-size: calc(clamp(.88rem, 2.9vw, 3.65rem) * var(--font-scale)); }
+    .density-high .primary { font-size: calc(clamp(.85rem, 2.8vw, 3.55rem) * var(--font-scale)); }
+    .density-high .english { font-size: calc(clamp(.72rem, 2.3vw, 2.95rem) * var(--font-scale)); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 2vw;
+      min-width: 0;
+      padding: clamp(8px, 1.2vh, 16px) clamp(18px, 4vw, 70px);
+      border-top: 1px solid rgba(255, 255, 255, .09);
+      color: #afbdca;
+      background: rgba(3, 7, 11, .42);
+      font-size: calc(clamp(.56rem, .82vw, 1rem) * var(--font-scale));
+    }
+    .footer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .waiting {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+      text-align: center;
+      color: #a6b3c0;
+      font-size: clamp(1rem, 2vw, 2rem);
+    }
+    .mode-black { background: #000; }
+    .mode-white { background: #fff; }
+    .mode-black > *, .mode-white > * { visibility: hidden; }
+    .status {
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      bottom: max(10px, env(safe-area-inset-bottom));
+      color: rgba(255,255,255,.38);
+      font-size: 11px;
+      transition: opacity .3s;
+    }
+
+    @media (max-aspect-ratio: 4/3) {
+      .title-band {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 14px 18px;
+      }
+      .label {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        text-align: center;
+        border-radius: 10px;
+      }
+      .number { width: clamp(50px, 12vw, 84px); }
+      h1 { font-size: calc(clamp(1.05rem, 5vw, 2.5rem) * var(--font-scale)); }
+      .subtitle { font-size: calc(clamp(.75rem, 3.2vw, 1.45rem) * var(--font-scale)); }
+      .lyrics-panel { padding: 18px 16px; }
+      .primary { font-size: calc(clamp(1.2rem, 7.2vw, 3.5rem) * var(--font-scale)); }
+      .english { font-size: calc(clamp(1rem, 6vw, 2.9rem) * var(--font-scale)); }
+      .density-medium .primary { font-size: calc(clamp(1.02rem, 6.1vw, 3rem) * var(--font-scale)); }
+      .density-medium .english { font-size: calc(clamp(.86rem, 5.1vw, 2.5rem) * var(--font-scale)); }
+      .density-high .primary { font-size: calc(clamp(.84rem, 4.85vw, 2.35rem) * var(--font-scale)); }
+      .density-high .english { font-size: calc(clamp(.72rem, 4.05vw, 1.95rem) * var(--font-scale)); }
+      .footer { padding-inline: 16px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 560px) {
+      .title-band { padding-block: 9px; }
+      .number { width: clamp(42px, 7vh, 64px); }
+      .title-kicker { display: none; }
+      .lyrics-panel { padding-block: 10px; }
+      .footer { padding-block: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="screen" class="screen"><div class="waiting">Waiting for presenter…</div></main>
+  <div id="status" class="status">Double-click for fullscreen</div>
+
+  <script>
+    const CHANNEL_NAME = 'myhymal-presenter';
+    const STORAGE_BROADCAST_KEY = 'myhymal-presenter-state';
+    const channel = 'BroadcastChannel' in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+    const screen = document.getElementById('screen');
+    const status = document.getElementById('status');
+    let lastPayload = null;
+
+    const escapeHtml = (value = '') => String(value)
+      .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+
+    function fitLyrics(preferredScale) {
+      const content = screen.querySelector('.content');
+      const lyrics = screen.querySelector('.lyrics-panel');
+      if (!content || !lyrics) return;
+
+      let effective = Math.min(1.6, Math.max(.42, Number(preferredScale) || 1));
+      screen.style.setProperty('--font-scale', effective);
+      const fits = () => (
+        content.scrollHeight <= content.clientHeight + 2
+        && content.scrollWidth <= content.clientWidth + 2
+        && lyrics.scrollHeight <= lyrics.clientHeight + 2
+        && lyrics.scrollWidth <= lyrics.clientWidth + 2
+      );
+
+      while (!fits() && effective > .42) {
+        effective = Math.max(.42, effective - .03);
+        screen.style.setProperty('--font-scale', effective.toFixed(2));
+      }
+    }
+
+    function render(payload) {
+      lastPayload = payload;
+      const { pack, hymn, slideIndex = 0, screenMode = 'normal', settings = {} } = payload || {};
+      const slide = hymn?.slides?.[slideIndex];
+      screen.classList.toggle('mode-black', screenMode === 'black');
+      screen.classList.toggle('mode-white', screenMode === 'white');
+
+      if (!hymn || !slide) {
+        screen.innerHTML = '<div class="waiting">Waiting for presenter…</div>';
+        return;
+      }
+
+      const primary = slide.primary || [];
+      const secondary = slide.secondary || [];
+      const showEnglish = settings.showEnglish !== false && secondary.length > 0;
+      const density = primary.join(' ').length + (showEnglish ? secondary.join(' ').length : 0);
+      const densityClass = density > 560 ? 'density-high' : density > 360 ? 'density-medium' : 'density-normal';
+      const references = (hymn.references || []).join(' · ') || hymn.tune || '';
+
+      screen.innerHTML = `
+        <div class="content ${densityClass}">
+          <header class="title-band">
+            <span class="number">${escapeHtml(hymn.number)}</span>
+            <div class="title-copy">
+              <span class="title-kicker">Hymn title</span>
+              <h1>${escapeHtml(hymn.primaryTitle)}</h1>
+              ${hymn.secondaryTitle ? `<p class="subtitle">${escapeHtml(hymn.secondaryTitle)}</p>` : ''}
+            </div>
+            <span class="label">${escapeHtml(slide.label || `Slide ${slideIndex + 1}`)}</span>
+          </header>
+          <section class="lyrics-panel">
+            <p class="primary">${escapeHtml(primary.join('\n'))}</p>
+            ${showEnglish ? `<p class="english">${escapeHtml(secondary.join('\n'))}</p>` : ''}
+          </section>
+          <footer class="footer">
+            <span>${escapeHtml(pack?.name || '')}</span>
+            <span>${escapeHtml(references)}</span>
+          </footer>
+        </div>`;
+
+      status.style.opacity = '0';
+      requestAnimationFrame(() => fitLyrics(settings.fontScale));
+    }
+
+    function receive(message) {
+      if (typeof message === 'string') {
+        try { message = JSON.parse(message); } catch { return; }
+      }
+      if (message?.type === 'state') render(message.payload);
+    }
+
+    channel?.addEventListener('message', (event) => receive(event.data));
+    window.addEventListener('storage', (event) => {
+      if (event.key !== STORAGE_BROADCAST_KEY || !event.newValue) return;
+      receive(event.newValue);
+    });
+
+    if (navigator.presentation?.receiver) {
+      navigator.presentation.receiver.connectionList.then((connections) => {
+        for (const connection of connections) {
+          connection.addEventListener('message', (event) => receive(event.data));
+          connection.send(JSON.stringify({ type: 'request-state' }));
+        }
+        connections.addEventListener('connectionavailable', (event) => {
+          event.connection.addEventListener('message', (messageEvent) => receive(messageEvent.data));
+          event.connection.send(JSON.stringify({ type: 'request-state' }));
+        });
+      }).catch(console.warn);
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_BROADCAST_KEY);
+      if (saved) receive(saved);
+    } catch {}
+
+    channel?.postMessage({ type: 'request-state' });
+    document.addEventListener('dblclick', () => document.documentElement.requestFullscreen?.());
+    document.addEventListener('keydown', (event) => {
+      if (event.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+    });
+    window.addEventListener('resize', () => lastPayload && requestAnimationFrame(() => fitLyrics(lastPayload.settings?.fontScale)));
+    window.addEventListener('orientationchange', () => lastPayload && setTimeout(() => fitLyrics(lastPayload.settings?.fontScale), 180));
+  </script>
+</body>
+</html>

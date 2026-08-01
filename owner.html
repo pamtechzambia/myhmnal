@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111820" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/owner.css" />
+  <title>MyHymnal Owner Administration</title>
+</head>
+<body data-owner-view="library">
+  <main id="ownerLogin" class="owner-login-shell">
+    <section class="owner-login-card" aria-labelledby="ownerLoginTitle">
+      <div class="owner-login-brand" aria-hidden="true">MH</div>
+      <p class="eyebrow">OWNER-ONLY ADMINISTRATION</p>
+      <h1 id="ownerLoginTitle">Sign in to MyHymnal</h1>
+      <p class="owner-login-copy">Use the owner password configured as <strong>ADMIN_SECRET</strong> in Vercel. After login, a secure browser session keeps you signed in; the password is not stored in the page or hymn library.</p>
+      <form id="ownerLoginForm" class="owner-login-form">
+        <label for="ownerPassword">Owner password</label>
+        <div class="password-field">
+          <input id="ownerPassword" type="password" autocomplete="current-password" required autofocus />
+          <button id="toggleOwnerPassword" class="ghost" type="button" aria-label="Show owner password">Show</button>
+        </div>
+        <button id="ownerLoginBtn" class="primary owner-login-button" type="submit">Sign in</button>
+        <p id="ownerLoginStatus" class="login-status" role="status" aria-live="polite"></p>
+      </form>
+      <a class="ghost link-button owner-back-link" href="/">← Return to hymnal</a>
+    </section>
+  </main>
+
+  <div id="ownerApp" class="owner-app" hidden>
+    <header class="topbar owner-topbar">
+      <div class="owner-brand-block">
+        <p class="eyebrow">OWNER-ONLY UNIVERSAL ADMINISTRATION</p>
+        <h1>MyHymnal Publisher</h1>
+        <p id="ownerSummary" class="top-summary">Loading complete library…</p>
+      </div>
+      <div class="top-actions owner-top-actions">
+        <span id="ownerSessionBadge" class="owner-session-badge">Secure session</span>
+        <a class="ghost link-button" href="/">Open hymnal</a>
+        <button id="exportOfficialBtn" class="ghost" type="button">Export pack</button>
+        <label class="ghost file-button">Import pack<input id="importOfficialInput" type="file" accept="application/json" hidden /></label>
+        <button id="publishBtn" class="primary" type="button">Publish update</button>
+        <button id="ownerLogoutBtn" class="ghost" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <nav id="ownerMobileNav" class="owner-mobile-nav" aria-label="Owner workspace">
+      <button class="owner-mobile-button active" type="button" data-owner-view="library" aria-pressed="true">Library</button>
+      <button class="owner-mobile-button" type="button" data-owner-view="editor" aria-pressed="false">Song editor</button>
+    </nav>
+
+    <main class="owner-layout">
+      <aside class="owner-sidebar" aria-label="Official library navigation">
+        <section class="owner-card release-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RELEASE</p>
+              <h2>Publishing draft</h2>
+            </div>
+            <span class="secure-dot" title="Authenticated owner session"></span>
+          </div>
+          <label class="field-label" for="releaseName">Release version</label>
+          <input id="releaseName" placeholder="1.0.1" />
+          <p class="helper">Changes remain in this browser until you select <strong>Publish update</strong>. Your signed-in session authorizes publishing automatically.</p>
+        </section>
+
+        <section class="owner-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">LANGUAGE PACK</p><h2>Collections</h2></div>
+            <button id="addLanguageBtn" class="ghost compact" type="button">Add</button>
+          </div>
+          <select id="ownerLanguageSelect"></select>
+          <div id="ownerPackCounts" class="pack-counts"></div>
+          <details class="pack-details">
+            <summary>Edit collection details</summary>
+            <div class="pack-meta">
+              <label class="field-label" for="packName">Display name</label><input id="packName" />
+              <label class="field-label" for="primaryLanguage">Primary language</label><input id="primaryLanguage" />
+              <label class="field-label" for="secondaryLanguage">Secondary language</label><input id="secondaryLanguage" value="English" />
+              <button id="savePackBtn" class="ghost full-button" type="button">Save collection details</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="owner-card hymn-browser">
+          <div class="section-heading">
+            <div><p class="eyebrow">SONGS</p><h2>Official library</h2></div>
+            <button id="addHymnBtn" class="primary compact" type="button">Add</button>
+          </div>
+          <div class="owner-filters">
+            <input id="ownerSearch" type="search" placeholder="Search number or title" autocomplete="off" />
+            <select id="ownerSectionFilter"><option value="all">All sections</option><option value="main">Main hymns</option><option value="chorus">Choruses</option></select>
+          </div>
+          <div id="ownerHymnList" class="hymn-list owner-hymn-list"></div>
+        </section>
+      </aside>
+
+      <section class="owner-editor" aria-label="Official song editor">
+        <div id="ownerEmpty" class="owner-empty">
+          <div class="owner-empty-icon" aria-hidden="true">♫</div>
+          <h2>Select or add a song</h2>
+          <p>Edit official content, preview every slide, and publish only when the release is ready.</p>
+          <button id="ownerEmptyLibraryBtn" class="ghost owner-empty-library-btn" type="button">Browse hymn titles</button>
+        </div>
+
+        <div id="ownerForm" hidden>
+          <section class="owner-card editor-metadata-card">
+            <div class="editor-heading">
+              <div><p class="eyebrow">OFFICIAL SONG EDITOR</p><h2 id="editorHeading">New song</h2></div>
+              <div class="top-actions editor-heading-actions">
+                <button id="duplicateBtn" class="ghost" type="button">Duplicate</button>
+                <button id="archiveBtn" class="ghost" type="button">Archive</button>
+                <button id="deleteBtn" class="danger-button" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="form-grid four-columns">
+              <label>Number<input id="hymnNumber" type="number" min="1" /></label>
+              <label>Section<select id="hymnSection"><option value="main">Main hymn</option><option value="chorus">Chorus</option></select></label>
+              <label>Status<select id="hymnStatus"><option value="published">Published</option><option value="archived">Archived</option></select></label>
+              <label>Stable ID<input id="hymnId" readonly /></label>
+            </div>
+            <div class="form-grid two-columns">
+              <label>Primary title<input id="primaryTitle" /></label>
+              <label>English title<input id="secondaryTitle" /></label>
+              <label>Tune / key<input id="hymnTune" placeholder="Doh is G" /></label>
+              <label>References<input id="hymnReferences" placeholder="CS 930; CH 546; AH 411" /></label>
+            </div>
+          </section>
+
+          <section class="owner-card slides-owner-card">
+            <div class="section-heading slides-owner-heading">
+              <div><p class="eyebrow">VERSES AND REFRAINS</p><h2>Presentation slides</h2></div>
+              <div class="top-actions">
+                <button id="addVerseOwnerBtn" class="ghost compact" type="button">Add verse</button>
+                <button id="addRefrainOwnerBtn" class="ghost compact" type="button">Add refrain</button>
+              </div>
+            </div>
+            <div id="slidesEditor" class="slides-editor"></div>
+          </section>
+
+          <section class="owner-card draft-action-card">
+            <div class="editor-actions">
+              <button id="saveHymnDraftBtn" class="primary" type="button">Save song to release draft</button>
+              <span id="draftStatus" class="helper" aria-live="polite"></span>
+            </div>
+          </section>
+
+          <section class="owner-card preview-owner-card">
+            <div class="section-heading">
+              <div><p class="eyebrow">16:9 PREVIEW</p><h2>Audience view</h2></div>
+              <select id="previewSlideSelect" class="preview-select"></select>
+            </div>
+            <article id="ownerPreview" class="stage owner-preview"></article>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="languageDialog" class="small-dialog">
+    <form method="dialog" class="dialog-header"><h2>Add language pack</h2><button class="ghost">Close</button></form>
+    <div class="dialog-body">
+      <label class="field-label" for="newPackId">Pack ID</label><input id="newPackId" placeholder="nyanja-english" />
+      <label class="field-label" for="newPackName">Display name</label><input id="newPackName" placeholder="Nyanja – English" />
+      <label class="field-label" for="newPrimaryLanguage">Primary language</label><input id="newPrimaryLanguage" placeholder="Nyanja" />
+      <button id="confirmLanguageBtn" class="primary full-button" type="button">Create language pack</button>
+    </div>
+  </dialog>
+
+  <dialog id="duplicateDialog" class="small-dialog">
+    <form method="dialog" class="dialog-header"><h2>Duplicate song</h2><button class="ghost">Close</button></form>
+    <div class="dialog-body">
+      <label class="field-label" for="duplicateTarget">Target language pack</label><select id="duplicateTarget"></select>
+      <button id="confirmDuplicateBtn" class="primary full-button" type="button">Create duplicate</button>
+    </div>
+  </dialog>
+
+  <div id="ownerToast" class="owner-toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/owner.js"></script>
+</body>
+</html>

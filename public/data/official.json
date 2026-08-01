@@ -1,0 +1,62 @@
+{
+  "release": "0.9.0-bootstrap",
+  "releasedAt": "2026-08-01T21:30:00Z",
+  "packs": [
+    {
+      "id": "tonga-english",
+      "name": "Tonga – English",
+      "primaryLanguage": "Tonga",
+      "secondaryLanguage": "English",
+      "version": 1,
+      "hymns": [
+        {
+          "id": "tonga-main-001",
+          "number": 1,
+          "section": "main",
+          "status": "published",
+          "primaryTitle": "Mulindi Lizya Impeta",
+          "secondaryTitle": "Watchman, Blow the Gospel Trumpet",
+          "tune": "Doh is Bb",
+          "references": ["CS 930", "CH 546", "AH 411"],
+          "slides": [
+            {"type":"verse","label":"Verse 1","primary":["Mulindi, lizya impeta, Bayowe bantu boonse;","Utelela Mazwi aya, Uyakufutu syiwa"],"secondary":["Watchman, blow the gospel trumpet,","Every soul a warning give;","Whosoever hears the message","May repent, and turn, and live."]},
+            {"type":"refrain","label":"Refrain","primary":["Mulindi, lizya impeta, Koilizya koonse","Lizya ‘mpeta yamulumbe Kuti ba angululwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 2","primary":["Koilizya mumalundu, Amumubanda onse;","Lwizyi kambauka mazwi Lwimbo lwakufutuka"],"secondary":["Sound it loud o’er every hilltop,","Bloomy shade and sunny plain;","Oceans depths repeat the message,","Full salvation’s glad refrain."]},
+            {"type":"refrain","label":"Refrain","primary":["Mulindi, lizya impeta, Koilizya koonse","Lizya ‘mpeta yamulumbe Kuti ba angululwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 3","primary":["Koilizya mumazila, Akusimpila nyika;","Ipobwe lilibambidwe. Taata ulatulinda"],"secondary":["Sound it in the hedge and highway,","Earth’s dark spots where exiles roam;","Let it tell all things are ready,","Father waits to welcome home."]},
+            {"type":"refrain","label":"Refrain","primary":["Mulindi, lizya impeta, Koilizya koonse","Lizya ‘mpeta yamulumbe Kuti ba angululwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 4","primary":["Ko lizizya balemenwe Abakatede boonse,","Lizya kutamba kwa Jesu “Koboola kuli ndime”"],"secondary":["Sound it for the heavy laden,","Weary, longing to be free;","Sound a Saviour’s invitation,","Sweetly saying, “Come to me.”"]},
+            {"type":"refrain","label":"Refrain","primary":["Mulindi, lizya impeta, Koilizya koonse","Lizya ‘mpeta yamulumbe Kuti ba angululwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bemba-english",
+      "name": "Bemba – English",
+      "primaryLanguage": "Bemba",
+      "secondaryLanguage": "English",
+      "version": 1,
+      "hymns": [
+        {
+          "id": "bemba-main-001",
+          "number": 1,
+          "section": "main",
+          "status": "published",
+          "primaryTitle": "Lishisheni Ulupenga",
+          "secondaryTitle": "Watchman, Blow the Gospel Trumpet",
+          "slides": [
+            {"type":"verse","label":"Verse 1","primary":["Lishisheni ulupenga. Mucenjeshe na bonse:","Bonse baleumfwe landwe, Babwelela ku mwabo."],"secondary":["Watchman, blow the gospel trumpet,","Every soul a warning give;","Whosoever hears the message","May repent, and turn, and live."]},
+            {"type":"refrain","label":"Refrain","primary":["Lishisheni ulupenga, Lishisheni konse fye;","Lesa atupela bonse, Kusose landwe lyakwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 2","primary":["Lishisheni pa mapili. Mumfimfi mumalungu:","Na kabinge pa fimana. Yesu e Mupusushi."],"secondary":["Sound it loud o’er every hilltop,","Bloomy shade and sunny plain;","Oceans depths repeat the message,","Full salvation’s glad refrain."]},
+            {"type":"refrain","label":"Refrain","primary":["Lishisheni ulupenga, Lishisheni konse fye;","Lesa atupela bonse, Kusose landwe lyakwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 3","primary":["Lishisheni mumisebo, Kuli bonse baluba","Bebeni bonse beshibe, Tata atupembela"],"secondary":["Sound it in the hedge and highway,","Earth’s dark spots where exiles roam;","Let it tell all things are ready,","Father waits to welcome home."]},
+            {"type":"refrain","label":"Refrain","primary":["Lishisheni ulupenga, Lishisheni konse fye;","Lesa atupela bonse, Kusose landwe lyakwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]},
+            {"type":"verse","label":"Verse 4","primary":["Abo bonse bafininwa. Banaka no bulanda;","Yesu ni Katula wabo, Alebeto kutusha."],"secondary":["Sound it for the heavy laden,","Weary, longing to be free;","Sound a Saviour’s invitation,","Sweetly saying, “Come to me.”"]},
+            {"type":"refrain","label":"Refrain","primary":["Lishisheni ulupenga, Lishisheni konse fye;","Lesa atupela bonse, Kusose landwe lyakwe"],"secondary":["Blow the trumpet, trusty watchman,","Blow it loud o’er land and sea;","God commissions, sound the message!","Every captive may be free."]}
+          ]
+        }
+      ]
+    }
+  ]
+}

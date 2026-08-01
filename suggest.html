@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#202327" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/suggest.css" />
+  <title>Suggest a Hymn Update · MyHymnal</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">EMAIL AND WHATSAPP SUBMISSION</p>
+      <h1>Suggest a Hymn Update</h1>
+    </div>
+    <a class="ghost suggestion-link" href="/">Back to hymnal</a>
+  </header>
+
+  <main class="suggest-layout">
+    <section class="suggest-card">
+      <div class="form-grid two-columns">
+        <label>Suggestion type
+          <select id="suggestionType">
+            <option value="edit">Correction or edit</option>
+            <option value="addition">New hymn</option>
+            <option value="missing-section">Missing verse or refrain</option>
+            <option value="translation">Translation recommendation</option>
+          </select>
+        </label>
+        <label>Language pack<select id="suggestionPack"></select></label>
+        <label>Hymn number<input id="suggestionNumber" type="number" min="1" /></label>
+        <label>Hymn title<input id="suggestionTitle" /></label>
+        <label>Affected section<input id="suggestionSection" placeholder="Example: Verse 2 or Refrain" /></label>
+        <label>Your name (optional)<input id="suggestionName" /></label>
+      </div>
+
+      <label class="field-label" for="currentText">Current wording</label>
+      <textarea id="currentText" rows="7" placeholder="Enter the current wording, or leave blank for a new hymn"></textarea>
+
+      <label class="field-label" for="recommendedText">Recommended wording or complete new hymn</label>
+      <textarea id="recommendedText" rows="10" placeholder="Include the local-language and English text clearly"></textarea>
+
+      <label class="field-label" for="suggestionReason">Reason and supporting reference</label>
+      <textarea id="suggestionReason" rows="6" placeholder="Explain the correction and provide the source where possible"></textarea>
+
+      <label class="field-label" for="suggestionContact">Your contact (optional)</label>
+      <input id="suggestionContact" placeholder="Email address or WhatsApp number" />
+
+      <div class="suggest-actions">
+        <button id="downloadSuggestionBtn" class="ghost" type="button">Download attachment</button>
+        <button id="shareSuggestionBtn" class="primary" type="button">Share attachment</button>
+        <button id="emailSuggestionBtn" class="ghost" type="button">Open email</button>
+        <button id="whatsappSuggestionBtn" class="ghost" type="button">Open WhatsApp</button>
+      </div>
+      <p id="suggestionStatus" class="helper" aria-live="polite">The app generates a structured attachment. Email and WhatsApp cannot attach files automatically in every browser, so attach the downloaded file when prompted.</p>
+    </section>
+
+    <aside class="suggest-card guide-card">
+      <p class="eyebrow">WHAT TO INCLUDE</p>
+      <h2>Make the recommendation traceable</h2>
+      <ol>
+        <li>Identify the language pack, hymn number and exact verse or refrain.</li>
+        <li>Show the current wording and the recommended wording.</li>
+        <li>Give the reason and a reliable hymnbook or source reference.</li>
+        <li>Attach the generated <code>.myhymalsuggestion.json</code> file.</li>
+      </ol>
+      <p>The website owner reviews suggestions received through email or WhatsApp before publishing an official universal update.</p>
+    </aside>
+  </main>
+
+  <script type="module" src="/suggest.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "MyHymnal — Tonga, Bemba and English",
+  "short_name": "MyHymnal",
+  "description": "Offline multilingual church hymnal with presenter and audience screens.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1117",
+  "theme_color": "#111820",
+  "categories": ["music", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Audience screen",
+      "short_name": "Audience",
+      "url": "/presenter.html"
+    },
+    {
+      "name": "Owner administration",
+      "short_name": "Owner",
+      "url": "/owner.html"
+    }
+  ]
+}
